@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EYEWNDR — Community in motion</title>
+<meta name="description" content="EYEWNDR brings people together through running, soccer, fitness, wellness and creativity. Real events. Real community. Show up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E0E0C;
+  --ink-2:#16160F;
+  --bone:#EFE9DC;
+  --bone-dim:rgba(239,233,220,.62);
+  --bone-faint:rgba(239,233,220,.32);
+  --volt:#D6FF3D;
+  --clay:#E2562B;
+  --line:rgba(239,233,220,.16);
+  --maxw:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Archivo',sans-serif;
+  background:var(--ink);
+  color:var(--bone);
+  overflow-x:hidden;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.anton{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.9}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.label{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 24px;
+  background:linear-gradient(to bottom,rgba(14,14,12,.92),rgba(14,14,12,0));
+  transition:background .3s,padding .3s,border-color .3s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{background:rgba(14,14,12,.96);padding:11px 24px;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo img{height:24px;width:auto}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--bone-dim);transition:color .2s;text-transform:uppercase}
+.nav-links a:hover{color:var(--bone)}
+.nav-cta{
+  font-family:'Archivo';font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;
+  background:var(--volt);color:var(--ink);
+  padding:10px 20px;border-radius:2px;transition:transform .15s,background .2s;
+}
+.nav-cta:hover{background:#e4ff63;transform:translateY(-1px)}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.nav-burger span{width:24px;height:2px;background:var(--bone);transition:.25s}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 35%;
+  filter:contrast(1.05);transform:scale(1.08);animation:kenburns 22s ease-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.15) translate(-1.5%,-1.5%)}}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to top,var(--ink) 2%,rgba(14,14,12,.35) 45%,rgba(14,14,12,.55) 100%),
+    linear-gradient(to right,rgba(14,14,12,.65),rgba(14,14,12,.1) 60%);}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px 56px}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.js-anim .hero-eyebrow{opacity:0}
+.hero-eyebrow .label{color:var(--volt)}
+.hero-eyebrow .dot{width:6px;height:6px;background:var(--clay);border-radius:50%}
+.hero-title{font-size:clamp(58px,13.5vw,196px);color:var(--bone);margin-bottom:8px}
+.hero-title .line{display:block;overflow:hidden}
+.hero-title .line span{display:block}
+.js-anim .hero-title .line span{transform:translateY(110%)}
+.hero-title em{font-style:normal;color:var(--volt);position:relative}
+.hero-star{display:inline-block;width:.7em;height:.7em;vertical-align:.04em;margin-left:.06em}
+.hero-star svg{width:100%;height:100%}
+.hero-sub{max-width:540px;font-size:clamp(15px,1.7vw,18px);color:var(--bone-dim);margin:22px 0 30px;font-weight:500}
+.js-anim .hero-sub{opacity:0}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.js-anim .hero-actions{opacity:0}
+.btn{font-family:'Archivo';font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;
+  padding:15px 30px;border-radius:2px;cursor:pointer;transition:transform .15s,background .2s,color .2s;border:1.5px solid transparent;display:inline-flex;align-items:center;gap:10px}
+.btn-volt{background:var(--volt);color:var(--ink)}
+.btn-volt:hover{background:#e4ff63;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--bone);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--bone);transform:translateY(-2px)}
+.hero-meta{position:absolute;right:24px;bottom:56px;z-index:3;text-align:right;display:none}
+.hero-scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--bone-faint)}
+.js-anim .hero-scroll{opacity:0}
+.hero-scroll .label{font-size:10px;letter-spacing:.3em}
+.hero-scroll svg{width:16px;height:16px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--volt);color:var(--ink);padding:14px 0;overflow:hidden;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.marquee-track{display:flex;width:max-content;animation:scroll 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-item{font-family:'Anton';font-size:clamp(22px,3vw,34px);text-transform:uppercase;letter-spacing:.02em;
+  padding:0 26px;display:flex;align-items:center;gap:26px;white-space:nowrap}
+.marquee-item .star{width:22px;height:22px;flex:0 0 auto}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- SECTION SHELL ---------- */
+.section{padding:108px 0;position:relative}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:54px;flex-wrap:wrap}
+.sec-head .eyebrow{display:flex;align-items:center;gap:10px;color:var(--volt);margin-bottom:14px}
+.sec-head .eyebrow .star{width:16px;height:16px}
+.sec-title{font-size:clamp(40px,6.5vw,84px);color:var(--bone)}
+.sec-title em{font-style:normal;color:var(--clay)}
+.sec-intro{max-width:380px;font-size:15px;color:var(--bone-dim);font-weight:500;padding-bottom:6px}
+
+/* reveal */
+.reveal{opacity:1;transform:none}
+.js-anim .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js-anim .reveal.in{opacity:1;transform:none}
+
+/* ---------- PILLARS ---------- */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
+.pillar{background:var(--ink);padding:30px 26px 34px;min-height:340px;display:flex;flex-direction:column;position:relative;
+  transition:background .3s;overflow:hidden}
+.pillar:hover{background:var(--ink-2)}
+.pillar-img{position:absolute;inset:0;z-index:0;opacity:.16;transition:opacity .4s,transform .8s}
+.pillar-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.pillar:hover .pillar-img{opacity:.32;transform:scale(1.05)}
+.pillar-star{width:26px;height:26px;color:var(--volt);position:relative;z-index:1;transition:transform .4s}
+.pillar:hover .pillar-star{transform:rotate(72deg)}
+.pillar h3{font-family:'Anton';font-size:34px;text-transform:uppercase;margin-top:auto;position:relative;z-index:1;letter-spacing:.01em}
+.pillar p{font-size:14px;color:var(--bone-dim);margin-top:12px;position:relative;z-index:1;font-weight:500}
+.pillar .pnum{position:absolute;top:26px;right:26px;font-family:'Anton';font-size:18px;color:var(--bone-faint);z-index:1}
+
+/* ---------- EVENTS ---------- */
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.evt{background:var(--ink-2);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,border-color .25s}
+.evt:hover{transform:translateY(-6px);border-color:rgba(214,255,61,.5)}
+.evt-top{position:relative;aspect-ratio:4/3;overflow:hidden}
+.evt-top img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.evt:hover .evt-top img{transform:scale(1.07)}
+.evt-date{position:absolute;top:12px;left:12px;background:var(--volt);color:var(--ink);
+  font-family:'Anton';text-transform:uppercase;text-align:center;line-height:1;padding:9px 12px;border-radius:2px}
+.evt-date .d{font-size:26px;display:block}
+.evt-date .m{font-size:12px;letter-spacing:.12em;display:block;margin-top:3px}
+.evt-tag{position:absolute;bottom:12px;right:12px;background:rgba(14,14,12,.85);color:var(--bone);
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:2px}
+.evt-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.evt-body h3{font-family:'Anton';font-size:24px;text-transform:uppercase;letter-spacing:.01em;margin-bottom:8px}
+.evt-meta{display:flex;align-items:center;gap:8px;color:var(--bone-dim);font-size:13px;font-weight:600;margin-bottom:14px}
+.evt-meta svg{width:14px;height:14px;flex:0 0 auto;color:var(--volt)}
+.evt-link{margin-top:auto;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--volt);
+  display:inline-flex;align-items:center;gap:7px}
+.evt-link svg{width:14px;height:14px;transition:transform .2s}
+.evt:hover .evt-link svg{transform:translateX(4px)}
+
+/* ---------- GALLERY ---------- */
+.gallery-sec{padding:0}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:2px}
+.gcell{overflow:hidden;position:relative;background:var(--ink-2)}
+.gcell img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:grayscale(.2)}
+.gcell:hover img{transform:scale(1.06);filter:grayscale(0)}
+.gcell.tall{grid-row:span 2}
+.gcell.wide{grid-column:span 2}
+.gcell::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,14,12,.3),transparent 50%);opacity:0;transition:opacity .3s}
+.gcell:hover::after{opacity:1}
+
+/* ---------- STATS / COMMUNITY ---------- */
+.community{background:var(--bone);color:var(--ink);padding:0;overflow:hidden}
+.community-grid{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.community-text{padding:96px 56px 96px 0}
+.community-text .eyebrow{color:var(--clay);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.community-text .eyebrow .star{width:16px;height:16px}
+.community-text h2{font-family:'Anton';font-size:clamp(36px,5vw,68px);text-transform:uppercase;line-height:.92;margin-bottom:22px}
+.community-text h2 em{font-style:normal;color:var(--clay)}
+.community-text p{font-size:16px;max-width:440px;color:rgba(14,14,12,.7);font-weight:500;margin-bottom:36px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:480px}
+.stat .n{font-family:'Anton';font-size:clamp(38px,5vw,58px);line-height:1;color:var(--ink)}
+.stat .n em{font-style:normal;color:var(--clay)}
+.stat .l{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(14,14,12,.6);margin-top:8px}
+.community-photo{position:relative;min-height:420px}
+.community-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.community-photo .quote{position:absolute;left:32px;right:32px;bottom:32px;background:var(--ink);color:var(--bone);
+  padding:24px 26px;border-radius:4px;border-left:3px solid var(--volt)}
+.community-photo .quote p{font-family:'Archivo';font-style:italic;font-weight:600;font-size:16px;line-height:1.4}
+.community-photo .quote .who{font-style:normal;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--volt);margin-top:12px;display:block}
+
+/* ---------- JOIN ---------- */
+.join{position:relative;text-align:center;padding:128px 24px;overflow:hidden;background:var(--ink)}
+.join::before{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(214,255,61,.1),transparent 70%)}
+/* star sizing — inline svgs fill their container */
+[data-star]{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+[data-star] svg{width:100%;height:100%;display:block}
+.join-star{width:46px;height:46px;color:var(--volt);margin:0 auto 26px;position:relative;z-index:1;animation:spin 18s linear infinite}
+.join-star svg{width:100%;height:100%;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.join-inner{position:relative;z-index:1;max-width:760px;margin:0 auto}
+.join h2{font-family:'Anton';font-size:clamp(46px,9vw,118px);text-transform:uppercase;line-height:.88;margin-bottom:20px}
+.join h2 em{font-style:normal;color:var(--volt)}
+.join p{font-size:17px;color:var(--bone-dim);max-width:480px;margin:0 auto 38px;font-weight:500}
+.join-form{display:flex;gap:10px;max-width:480px;margin:0 auto;flex-wrap:wrap}
+.join-form input{flex:1;min-width:220px;background:var(--ink-2);border:1.5px solid var(--line);color:var(--bone);
+  padding:16px 18px;border-radius:2px;font-family:'Archivo';font-size:15px;font-weight:500;transition:border-color .2s}
+.join-form input:focus{outline:none;border-color:var(--volt)}
+.join-form input::placeholder{color:var(--bone-faint)}
+.join-note{font-size:12px;color:var(--bone-faint);margin-top:16px;letter-spacing:.02em}
+.join-success{display:none;margin-top:18px;color:var(--volt);font-weight:700;letter-spacing:.04em}
+
+/* ---------- FOOTER ---------- */
+.footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;margin-bottom:48px}
+.footer-logo img{height:30px;margin-bottom:16px}
+.footer-logo p{font-size:14px;color:var(--bone-dim);max-width:300px;font-weight:500}
+.footer-cols{display:flex;gap:64px;flex-wrap:wrap}
+.fcol h4{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-faint);margin-bottom:16px}
+.fcol a{display:block;font-size:14px;font-weight:600;color:var(--bone-dim);margin-bottom:11px;transition:color .2s}
+.fcol a:hover{color:var(--volt)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  border-top:1px solid var(--line);padding-top:24px;font-size:12px;color:var(--bone-faint);letter-spacing:.03em}
+.footer-bottom .socials{display:flex;gap:18px}
+.footer-bottom .socials a{color:var(--bone-dim);transition:color .2s}
+.footer-bottom .socials a:hover{color:var(--volt)}
+.footer-bottom .socials svg{width:18px;height:18px}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1000px){
+  .pillars{grid-template-columns:repeat(2,1fr)}
+  .events{grid-template-columns:repeat(2,1fr)}
+  .community-grid{grid-template-columns:1fr}
+  .community-text{padding:72px 24px 56px}
+  .community-photo{min-height:360px}
+  .gallery{grid-template-columns:repeat(3,1fr);grid-auto-rows:170px}
+}
+@media(max-width:720px){
+  .nav-links{position:fixed;inset:0 0 auto;top:0;flex-direction:column;background:var(--ink);
+    padding:84px 24px 32px;gap:4px;transform:translateY(-100%);transition:transform .35s;align-items:stretch;border-bottom:1px solid var(--line)}
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{padding:14px 0;font-size:17px;border-bottom:1px solid var(--line)}
+  .nav-links .nav-cta{margin-top:14px;text-align:center}
+  .nav-burger{display:flex}
+  .nav-burger.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-burger.x span:nth-child(2){opacity:0}
+  .nav-burger.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .section{padding:76px 0}
+  .events{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+  .stats{grid-template-columns:1fr 1fr}
+  .sec-head{margin-bottom:38px}
+  .community-text{padding:60px 22px 48px}
+}
+@media(max-width:440px){
+  .pillars{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .hero-title .line span{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-logo"><img src="assets/logo-white.png" alt="EYEWNDR"></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#pillars">What we do</a>
+    <a href="#events">Events</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#community">Community</a>
+    <a href="#join" class="nav-cta">Join us</a>
+  </div>
+  <div class="nav-burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg"><img src="assets/hero-duo.jpg" alt="EYEWNDR pickup soccer match"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="label">New York &amp; beyond</span>
+      <span class="dot"></span>
+      <span class="label" style="color:var(--bone-dim)">Run · Play · Move · Create</span>
+    </div>
+    <h1 class="hero-title anton">
+      <span class="line"><span>Show up.</span></span>
+      <span class="line"><span>Move <em>together<span class="hero-star" id="heroStar"></span></em></span></span>
+    </h1>
+    <p class="hero-sub">EYEWNDR is a community built in motion — pickup soccer under the lights, sunrise runs, sweat sessions and creative nights. No memberships. No gatekeeping. Just show up and find your people.</p>
+    <div class="hero-actions">
+      <a href="#events" class="btn btn-volt">See what's on</a>
+      <a href="#join" class="btn btn-ghost">Join the crew</a>
+    </div>
+  </div>
+  <a href="#pillars" class="hero-scroll"><span class="label">Scroll</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- PILLARS -->
+<section class="section" id="pillars">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow"><span class="star" data-star></span><span class="label">What we do</span></div>
+        <h2 class="sec-title anton">Four ways to<br><em>show up</em></h2>
+      </div>
+      <p class="sec-intro">Different sessions, one crew. Pick what moves you — or do all of it. Every event is open, beginner-friendly and built around the people who show.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="pillar-img"><img src="assets/walk.jpg" alt=""></div>
+        <span class="pnum">01</span>
+        <span class="pillar-star" data-star></span>
+        <h3>Run</h3>
+        <p>Park runs and city loops at every pace. Walkers welcome — nobody gets left behind.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-img"><img src="assets/soccer_1.jpg" alt=""></div>
+        <span class="pnum">02</span>
+        <span class="pillar-star" data-star></span>
+        <h3>Play</h3>
+        <p>Pickup soccer under the lights. Bring cleats, bring nothing — just bring the energy.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-img"><img src="assets/group.jpg" alt=""></div>
+        <span class="pnum">03</span>
+        <span class="pillar-star" data-star></span>
+        <h3>Move</h3>
+        <p>Fitness, wellness and recovery sessions to keep the body and mind in shape.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-img"><img src="assets/soccer_3.jpg" alt=""></div>
+        <span class="pnum">04</span>
+        <span class="pillar-star" data-star></span>
+        <h3>Create</h3>
+        <p>Creative nights and collabs — because community is more than just sport.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="section" id="events" style="background:var(--ink-2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow"><span class="star" data-star></span><span class="label">What's on</span></div>
+        <h2 class="sec-title anton">Upcoming<br><em>sessions</em></h2>
+      </div>
+      <p class="sec-intro">Free to pull up. Spots are first-come — drop your name and we'll send the where and when.</p>
+    </div>
+    <div class="events">
+      <article class="evt reveal">
+        <div class="evt-top">
+          <img src="assets/soccer_1.jpg" alt="Pickup soccer">
+          <div class="evt-date"><span class="d">21</span><span class="m">JUN</span></div>
+          <span class="evt-tag">Soccer</span>
+        </div>
+        <div class="evt-body">
+          <h3>Saturday night pickup</h3>
+          <div class="evt-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/></svg> The cage · 7:00 PM</div>
+          <a href="#join" class="evt-link">RSVP <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="evt reveal">
+        <div class="evt-top">
+          <img src="assets/walk.jpg" alt="Group run">
+          <div class="evt-date"><span class="d">28</span><span class="m">JUN</span></div>
+          <span class="evt-tag">Run</span>
+        </div>
+        <div class="evt-body">
+          <h3>Sunday park run + walk</h3>
+          <div class="evt-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/></svg> The park · 9:00 AM</div>
+          <a href="#join" class="evt-link">RSVP <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="evt reveal">
+        <div class="evt-top">
+          <img src="assets/group.jpg" alt="Community session">
+          <div class="evt-date"><span class="d">05</span><span class="m">JUL</span></div>
+          <span class="evt-tag">Move</span>
+        </div>
+        <div class="evt-body">
+          <h3>Sweat &amp; social</h3>
+          <div class="evt-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/></svg> The green · 10:00 AM</div>
+          <a href="#join" class="evt-link">RSVP <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-sec" id="gallery">
+  <div class="wrap" style="padding-top:96px;padding-bottom:48px">
+    <div class="sec-head reveal" style="margin-bottom:36px">
+      <div>
+        <div class="eyebrow"><span class="star" data-star></span><span class="label">The proof</span></div>
+        <h2 class="sec-title anton">This is <em>us</em></h2>
+      </div>
+      <p class="sec-intro">No filters needed. Real sessions, real people, real sweat.</p>
+    </div>
+  </div>
+  <div class="gallery reveal">
+    <div class="gcell tall"><img src="assets/soccer_2.jpg" alt="Pickup soccer match"></div>
+    <div class="gcell wide"><img src="assets/group.jpg" alt="The crew"></div>
+    <div class="gcell"><img src="assets/soccer_3.jpg" alt="Night soccer"></div>
+    <div class="gcell"><img src="assets/soccer_1.jpg" alt="Soccer action"></div>
+    <div class="gcell wide"><img src="assets/walk.jpg" alt="Group park run"></div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community" id="community">
+  <div class="wrap">
+    <div class="community-grid">
+      <div class="community-text reveal">
+        <div class="eyebrow"><span class="star" data-star data-dark></span><span class="label">The community</span></div>
+        <h2>Built by the<br>people who<br><em>show up</em></h2>
+        <p>EYEWNDR started with a handful of friends and a ball. Now it's a growing crew from every background, moving together a few times a week. Come once and you're family.</p>
+        <div class="stats">
+          <div class="stat"><div class="n">500<em>+</em></div><div class="l">Members</div></div>
+          <div class="stat"><div class="n">3<em>x</em></div><div class="l">Weekly sessions</div></div>
+          <div class="stat"><div class="n">100<em>%</em></div><div class="l">Welcome</div></div>
+        </div>
+      </div>
+      <div class="community-photo reveal">
+        <img src="assets/group.jpg" alt="The EYEWNDR community">
+        <div class="quote">
+          <p>"I came for the soccer and stayed for the people. EYEWNDR is the realest community I've found in the city."</p>
+          <span class="who">— A member</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <span class="join-star" data-star></span>
+  <div class="join-inner">
+    <h2 class="anton">Find your<br><em>people</em></h2>
+    <p>Drop your email and we'll send you the next session, the spot, and how to pull up. No spam — just the where and when.</p>
+    <form class="join-form" id="joinForm" novalidate>
+      <input type="email" id="joinEmail" placeholder="your@email.com" aria-label="Email address" required>
+      <button type="submit" class="btn btn-volt">Join the crew</button>
+    </form>
+    <p class="join-note">Free to join · All paces, all levels, all welcome.</p>
+    <p class="join-success" id="joinSuccess">You're in. See you out there. ★</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="assets/logo-white.png" alt="EYEWNDR">
+        <p>Community in motion. Running, soccer, fitness, wellness &amp; creativity — for everyone.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="fcol">
+          <h4>Explore</h4>
+          <a href="#pillars">What we do</a>
+          <a href="#events">Events</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#community">Community</a>
+        </div>
+        <div class="fcol">
+          <h4>Connect</h4>
+          <a href="#" data-edit>Instagram</a>
+          <a href="#" data-edit>TikTok</a>
+          <a href="#" data-edit>Strava club</a>
+          <a href="#join">Join us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="yr"></span> EYEWNDR. All welcome.</span>
+      <div class="socials">
+        <a href="#" data-edit aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" data-edit aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8.2a5.8 5.8 0 003.6 1.2V6.7a3.4 3.4 0 01-1.9-.6 3.4 3.4 0 01-1.5-2.6h-2.9v11.6a2.1 2.1 0 11-1.5-2v-2.9a5 5 0 104.4 4.9V8.2z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+// ---- hand-drawn star SVG (from the logo) ----
+const STAR = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 8 L61 39 L94 39 L67 59 L77 91 L50 71 L23 91 L33 59 L6 39 L39 39 Z"/></svg>';
+const STAR_FILL = '<svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 6 L62 38 L96 38 L68 59 L79 92 L50 71 L21 92 L32 59 L4 38 L38 38 Z"/></svg>';
+document.querySelectorAll('[data-star]').forEach(el=>{el.innerHTML = el.hasAttribute('data-dark')? STAR : STAR;});
+document.getElementById('heroStar').innerHTML = STAR;
+
+// ---- marquee build ----
+const words = ['Run','Soccer','Wellness','Fitness','Create','Community','Move'];
+const mk = w => `<span class="marquee-item">${w}<span class="star">${STAR_FILL}</span></span>`;
+let mq = words.map(mk).join('');
+document.getElementById('marquee').innerHTML = mq + mq; // doubled for seamless loop
+
+// ---- year ----
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// ---- nav scroll state ----
+const nav = document.getElementById('nav');
+addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>30)});
+
+// ---- mobile menu ----
+const burger=document.getElementById('burger'), links=document.getElementById('navLinks');
+burger.addEventListener('click',()=>{burger.classList.toggle('x');links.classList.toggle('open')});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('x');links.classList.remove('open')}));
+
+// ---- join form (front-end only; wire to a real endpoint later) ----
+const form=document.getElementById('joinForm');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const email=document.getElementById('joinEmail');
+  if(!email.value || !email.value.includes('@')){email.focus();email.style.borderColor='var(--clay)';return;}
+  form.style.display='none';
+  document.getElementById('joinSuccess').style.display='block';
+});
+
+// ---- placeholder social links notice ----
+document.querySelectorAll('[data-edit]').forEach(a=>a.addEventListener('click',e=>{
+  if(a.getAttribute('href')==='#'){e.preventDefault();}
+}));
+
+// ---- animations ----
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce && window.gsap){
+  document.documentElement.classList.add('js-anim');
+  gsap.registerPlugin(ScrollTrigger);
+
+  // hero load-in
+  gsap.to('.hero-title .line span',{y:0,duration:1,ease:'power4.out',stagger:.12,delay:.15});
+  gsap.to('.hero-eyebrow',{opacity:1,duration:.7,delay:.2,ease:'power2.out'});
+  gsap.to('.hero-sub',{opacity:1,y:0,duration:.8,delay:.7,ease:'power2.out'});
+  gsap.to('.hero-actions',{opacity:1,y:0,duration:.7,delay:.9,ease:'power2.out'});
+  gsap.to('.hero-scroll',{opacity:1,duration:.6,delay:1.2});
+
+  // generic reveals
+  gsap.utils.toArray('.reveal').forEach(el=>{
+    ScrollTrigger.create({trigger:el,start:'top 86%',onEnter:()=>el.classList.add('in')});
+  });
+
+  // staggered pillars / events / gallery via children
+  ['.pillars','.events','.gallery'].forEach(sel=>{
+    const c=document.querySelector(sel); if(!c)return;
+    gsap.from(c.children,{
+      scrollTrigger:{trigger:c,start:'top 80%'},
+      opacity:0,y:40,duration:.6,stagger:.08,ease:'power2.out'
+    });
+  });
+}else{
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>
